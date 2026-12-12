@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الوحدة 2: أنظمة العد وتمثيل البيانات | Computer Architecture</title>
+<meta name="description" content="كيف يخزّن الحاسب الأعداد والحروف؟ أنظمة Binary وHex، والأعداد السالبة، والأعداد العشرية بصيغة Floating Point.">
+<link rel="icon" href="../assets/img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('ngx-theme')||'dark')}catch(e){}</script>
+</head>
+<body style="--c:#06b6d4">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="aM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker>
+<marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--blue)"/></marker>
+<marker id="aO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--orange)"/></marker>
+<marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--green)"/></marker>
+<marker id="aP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--purple)"/></marker>
+</defs></svg>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/img/logo.jpg" alt="NextGen Academy"><span>NextGen Academy<small>Computer Architecture</small></span></a>
+  <nav class="nav" id="nav"><a href="../index.html">الرئيسية</a><a href="../index.html#units">كل الوحدات</a><a href="../index.html#contact">تواصل</a></nav>
+  <div class="tools"><button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع"><svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  <div class="pbar" id="pbar"></div>
+</div></header>
+<section class="uhero"><div class="wrap">
+  <div>
+    <div class="crumb"><a href="../index.html">الرئيسية</a> ‹ <a href="../index.html#units">الوحدات</a> ‹ الوحدة 2</div>
+    <div class="en2">UNIT 2 • Number Systems & Data Representation</div>
+    <h1>أنظمة العد وتمثيل البيانات</h1>
+    <p>كيف يخزّن الحاسب الأعداد والحروف؟ أنظمة Binary وHex، والأعداد السالبة، والأعداد العشرية بصيغة Floating Point.</p>
+  </div>
+  <div class="big">02</div>
+</div></section>
+<div class="wrap layout">
+<aside class="toc"><h4>📚 دروس الوحدة</h4><div class="l" id="tocList"></div></aside>
+<main class="main">
+<div class="goals rv"><h2>🎯 أهداف الوحدة</h2><p style="color:var(--muted);margin-bottom:8px">في نهاية هذه الوحدة ستكون قادرًا على:</p><ul><li>التحويل بين <e>Binary</e> و<e>Octal</e> و<e>Decimal</e> و<e>Hex</e>.</li><li>تمثيل الأعداد السالبة بطريقة <e>2's Complement</e>.</li><li>إجراء الجمع والطرح في النظام الثنائي واكتشاف حالة <e>Overflow</e>.</li><li>فهم صيغة <e>IEEE 754</e> للأعداد العشرية.</li><li>معرفة طريقة تمثيل الحروف: <e>ASCII</e> و<e>Unicode</e>.</li></ul></div>
+<section class="lesson rv" id="l1" data-n="2.1" data-t="أنظمة العد Positional Number Systems">
+<div class="lh"><span class="ln">2.1</span><h2>أنظمة العد<small>Positional Number Systems</small></h2></div>
+<p>يفهم الحاسب حالتين فقط: <mark>وجود تيار كهربائي (1)</mark> أو <mark>عدم وجوده (0)</mark>، ولذلك يعمل بنظام <e>Binary</e>. يتحدد أي نظام عد بـ <k>الأساس (Base)</k>، ولكل خانة <k>وزن</k> = الأساس مرفوعًا إلى أس موقعها.</p>
+<div class="tw"><table><tr><th>النظام</th><th>Base</th><th>الأرقام المستخدمة</th><th>الاستخدام</th></tr>
+<tr><td class="l"><e>Decimal</e></td><td>10</td><td class="m">0–9</td><td>الحياة اليومية</td></tr>
+<tr><td class="l"><e>Binary</e></td><td>2</td><td class="m">0, 1</td><td>الهاردوير</td></tr>
+<tr><td class="l"><e>Octal</e></td><td>8</td><td class="m">0–7</td><td>اختصار لنظام binary</td></tr>
+<tr><td class="l"><e>Hexadecimal</e></td><td>16</td><td class="m">0–9, A–F</td><td>العناوين والـ machine code</td></tr></table></div>
+<figure class="fig"><svg viewBox="0 0 700 200" role="img" aria-label="binary weights">
+<text class="tx ts tm" x="60" y="22">Weight</text><text class="tx ts tm" x="60" y="90">Bit</text>
+<g class="pls"><rect class="bx o" x="150" y="40" width="80" height="44" rx="10"/><text class="tx tb to mono" x="190" y="62">8</text><text class="tx tl mono" x="190" y="112">1</text></g>
+<g><rect class="bx" x="250" y="40" width="80" height="44" rx="10"/><text class="tx tb mono" x="290" y="62">4</text><text class="tx tl mono tm" x="290" y="112">0</text></g>
+<g class="pls2"><rect class="bx o" x="350" y="40" width="80" height="44" rx="10"/><text class="tx tb to mono" x="390" y="62">2</text><text class="tx tl mono" x="390" y="112">1</text></g>
+<g class="pls"><rect class="bx o" x="450" y="40" width="80" height="44" rx="10"/><text class="tx tb to mono" x="490" y="62">1</text><text class="tx tl mono" x="490" y="112">1</text></g>
+<text class="tx ts tm" x="190" y="22">2³</text><text class="tx ts tm" x="290" y="22">2²</text><text class="tx ts tm" x="390" y="22">2¹</text><text class="tx ts tm" x="490" y="22">2⁰</text>
+<path class="ln g" d="M190,128V150H490V128" /><text class="tx tb tg" x="340" y="172">1011₂ = 8 + 2 + 1 = 11₁₀</text>
+</svg><figcaption>نجمع أوزان الخانات التي قيمتها 1 فقط</figcaption></figure>
+<div class="widget" data-w="conv"><h4>🧪 جرّب بنفسك: محوّل الأنظمة</h4><label>اكتب عددًا بنظام Decimal <input type="number" name="dec" value="182" min="0"></label><div class="out"></div></div>
+</section>
+
+<section class="lesson rv" id="l2" data-n="2.2" data-t="التحويل بين الأنظمة Conversions">
+<div class="lh"><span class="ln">2.2</span><h2>التحويل بين الأنظمة<small>Decimal ↔ Binary ↔ Hex</small></h2></div>
+<h3>Decimal → Binary (القسمة المتكررة)</h3>
+<p>اقسم على 2 باستمرار واكتب الباقي، ثم <mark>اقرأ البواقي من الأسفل إلى الأعلى</mark>.</p>
+<figure class="fig"><svg viewBox="0 0 700 230" role="img" aria-label="repeated division 13 to binary">
+<g class="mono"><text class="tx tb" x="110" y="30">13 ÷ 2 = 6</text><text class="tx tb to" x="300" y="30">remainder 1</text>
+<text class="tx tb" x="110" y="75">6 ÷ 2 = 3</text><text class="tx tb tg" x="300" y="75">remainder 0</text>
+<text class="tx tb" x="110" y="120">3 ÷ 2 = 1</text><text class="tx tb to" x="300" y="120">remainder 1</text>
+<text class="tx tb" x="110" y="165">1 ÷ 2 = 0</text><text class="tx tb to" x="300" y="165">remainder 1</text></g>
+<path class="ln o flow" d="M400,165V25" marker-end="url(#aO)"/>
+<text class="tx ts to" x="450" y="95">اقرأ من الأسفل للأعلى</text>
+<rect class="bx g pls" x="520" y="75" width="150" height="46" rx="12"/><text class="tx tl mono tg" x="595" y="98">1101₂ = 13</text>
+<text class="tx ts tm" x="350" y="212">13₁₀ = 1101₂</text>
+</svg><figcaption>13 → 1101</figcaption></figure>
+<h3>Binary ↔ Hex (اجمع كل 4 bits)</h3>
+<p>كل رقم <e>Hex</e> = 4 bits تمامًا، فالتحويل مباشر دون حساب:</p>
+<figure class="fig"><svg viewBox="0 0 700 150" role="img" aria-label="binary to hex grouping">
+<g class="mono"><rect class="bx c pls" x="140" y="20" width="150" height="46" rx="10"/><text class="tx tl" x="215" y="43">1011</text>
+<rect class="bx o pls2" x="320" y="20" width="150" height="46" rx="10"/><text class="tx tl" x="395" y="43">0110</text>
+<path class="ln c" d="M215,66V92" marker-end="url(#aB)"/><path class="ln o" d="M395,66V92" marker-end="url(#aO)"/>
+<rect class="bx c" x="165" y="96" width="100" height="40" rx="10"/><text class="tx tl tc" x="215" y="116">B</text>
+<rect class="bx o" x="345" y="96" width="100" height="40" rx="10"/><text class="tx tl to" x="395" y="116">6</text></g>
+<text class="tx tb" x="580" y="43">10110110₂</text><text class="tx tb tg" x="580" y="116">= 0xB6</text>
+</svg><figcaption>1011 0110 → B6</figcaption></figure>
+<div class="tw"><table style="min-width:760px"><tr><th>Dec</th><td class="m">0</td><td class="m">1</td><td class="m">2</td><td class="m">3</td><td class="m">4</td><td class="m">5</td><td class="m">6</td><td class="m">7</td><td class="m">8</td><td class="m">9</td><td class="m">10</td><td class="m">11</td><td class="m">12</td><td class="m">13</td><td class="m">14</td><td class="m">15</td></tr>
+<tr><th>Bin</th><td class="m">0000</td><td class="m">0001</td><td class="m">0010</td><td class="m">0011</td><td class="m">0100</td><td class="m">0101</td><td class="m">0110</td><td class="m">0111</td><td class="m">1000</td><td class="m">1001</td><td class="m">1010</td><td class="m">1011</td><td class="m">1100</td><td class="m">1101</td><td class="m">1110</td><td class="m">1111</td></tr>
+<tr><th>Hex</th><td class="m">0</td><td class="m">1</td><td class="m">2</td><td class="m">3</td><td class="m">4</td><td class="m">5</td><td class="m">6</td><td class="m">7</td><td class="m">8</td><td class="m">9</td><td class="m">A</td><td class="m">B</td><td class="m">C</td><td class="m">D</td><td class="m">E</td><td class="m">F</td></tr></table></div>
+<div class="co tip"><b class="t">✔ الكسور</b>لتحويل الجزء الكسري: اضرب في 2 باستمرار وخذ الجزء الصحيح. مثال 0.625: ‏0.625×2 = 1.25 → 1، ‏0.25×2 = 0.5 → 0، ‏0.5×2 = 1.0 → 1، أي إن 0.625 = 0.101₂.</div>
+</section>
+
+<section class="lesson rv" id="l3" data-n="2.3" data-t="الأعداد السالبة Signed Numbers">
+<div class="lh"><span class="ln">2.3</span><h2>الأعداد السالبة<small>Sign-Magnitude, 1's & 2's Complement</small></h2></div>
+<p>كيف نكتب −3 بالأصفار والواحدات؟ توجد 3 طرق، وأشهرها وأفضلها <mark>2's Complement</mark>:</p>
+<div class="tw"><table><tr><th>الطريقة</th><th>+3</th><th>−3 (4 bits)</th><th>العيب</th></tr>
+<tr><td class="l"><e>Sign-Magnitude</e></td><td class="m">0011</td><td class="m">1011</td><td>يوجد +0 و −0</td></tr>
+<tr><td class="l"><e>1's Complement</e></td><td class="m">0011</td><td class="m">1100</td><td>يوجد +0 و −0</td></tr>
+<tr><td class="l"><e>2's Complement</e></td><td class="m">0011</td><td class="m">1101</td><td>لا عيوب: صفر واحد فقط</td></tr></table></div>
+<p>لحساب سالب عدد في <e>2's Complement</e>: <k>اعكس كل الـ bits ثم أضف 1</k>.</p>
+<div class="eq">−x = (~x) + 1 &nbsp;&nbsp; | &nbsp;&nbsp; Range = −2<sup>n−1</sup> … +2<sup>n−1</sup>−1</div>
+<figure class="fig"><svg viewBox="0 0 700 290" role="img" aria-label="3-bit twos complement ring">
+<circle cx="350" cy="130" r="95" class="ln dash"/>
+<g class="mono"><circle cx="350" cy="35" r="26" class="bx g"/><text class="tx ts" x="350" y="29">000</text><text class="tx tb tg" x="350" y="45">0</text>
+<circle cx="417" cy="63" r="26" class="bx g"/><text class="tx ts" x="417" y="57">001</text><text class="tx tb tg" x="417" y="73">+1</text>
+<circle cx="445" cy="130" r="26" class="bx g"/><text class="tx ts" x="445" y="124">010</text><text class="tx tb tg" x="445" y="140">+2</text>
+<circle cx="417" cy="197" r="26" class="bx g"/><text class="tx ts" x="417" y="191">011</text><text class="tx tb tg" x="417" y="207">+3</text>
+<circle cx="350" cy="225" r="26" class="bx o"/><text class="tx ts" x="350" y="219">100</text><text class="tx tb to" x="350" y="235">−4</text>
+<circle cx="283" cy="197" r="26" class="bx o"/><text class="tx ts" x="283" y="191">101</text><text class="tx tb to" x="283" y="207">−3</text>
+<circle cx="255" cy="130" r="26" class="bx o"/><text class="tx ts" x="255" y="124">110</text><text class="tx tb to" x="255" y="140">−2</text>
+<circle cx="283" cy="63" r="26" class="bx o"/><text class="tx ts" x="283" y="57">111</text><text class="tx tb to" x="283" y="73">−1</text></g>
+<path class="ln r pls" d="M404,224Q383,243 366,246" marker-end="url(#aO)"/>
+<text class="tx ts tr" x="480" y="250">+3 + 1 → −4  (Overflow!)</text>
+<text class="tx tb tm" x="350" y="130">3 bits</text>
+<path class="ln o flow" d="M381,16Q420,10 440,34" marker-end="url(#aO)"/><text class="tx ts tm" x="520" y="30">كل +1 يدور الدائرة</text>
+</svg><figcaption>الأعداد على دائرة: بعد أكبر عدد موجب نعود إلى أصغر عدد سالب</figcaption></figure>
+<div class="widget" data-w="bits" data-n="8"><h4>🧪 جرّب بنفسك: اقلب الـ bits وانظر التفسير</h4><div class="bits w"></div><div class="out"></div></div>
+<div class="co note"><b class="t">📌 Sign Extension</b>لتكبير عدد signed إلى عدد bits أكبر، كرّر الـ <e>MSB</e>: ‏1101 (−3) → 11111101 (−3 أيضًا).</div>
+<div class="co warn"><b class="t">⚠ لاحظ</b>في <e>2's Complement</e> لا يوجد لأصغر عدد سالب (مثلًا −128 في 8 bits) عدد موجب مقابل له بنفس عدد الـ bits.</div>
+</section>
+
+<section class="lesson rv" id="l4" data-n="2.4" data-t="الجمع والطرح والـ Overflow">
+<div class="lh"><span class="ln">2.4</span><h2>الجمع والطرح والـ <e>Overflow</e><small>Binary Arithmetic</small></h2></div>
+<p>الجمع في الـ Binary مثل الجمع العشري، لكن بـ 4 قواعد فقط:</p>
+<div class="tw"><table><tr><th>0+0</th><th>0+1</th><th>1+0</th><th>1+1</th><th>1+1+1</th></tr><tr><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">0 carry 1</td><td class="m">1 carry 1</td></tr></table></div>
+<p><k>الطرح</k> نحوّله إلى جمع: <e>A − B = A + (−B) = A + (~B) + 1</e>. مثال في 4 bits: ‏7 − 3 = 0111 + 1101 = <b>1</b>0100 ← نتجاهل آخر carry ← <mark>0100 = 4</mark> ✔.</p>
+<h3>الـ Overflow</h3>
+<p>يحدث عندما تخرج النتيجة عن المدى المسموح. في <e>signed</e>:</p>
+<ul><li>جمع عددين موجبين فتظهر النتيجة سالبة، أو عددين سالبين فتظهر موجبة → <mark>Overflow</mark>.</li><li>جمع عدد موجب وعدد سالب → لا يسبب Overflow أبدًا.</li><li>القاعدة في الهاردوير: <e>Carry into MSB ≠ Carry out of MSB</e>.</li></ul>
+<figure class="fig"><svg viewBox="0 0 700 250" role="img" aria-label="4-bit addition overflow">
+<g class="mono">
+<text class="tx ts tm" x="100" y="28">Carry</text><text class="tx tb to" x="260" y="28">0</text><text class="tx tb to" x="340" y="28">1</text><text class="tx tb to" x="420" y="28">1</text><text class="tx tb to" x="500" y="28">1</text>
+<text class="tx tb" x="100" y="72">A = 5</text><text class="tx tl" x="340" y="72">0</text><text class="tx tl" x="420" y="72">1</text><text class="tx tl" x="500" y="72">0</text><text class="tx tl" x="580" y="72">1</text>
+<text class="tx tb" x="100" y="112">B = 3 (+)</text><text class="tx tl" x="340" y="112">0</text><text class="tx tl" x="420" y="112">0</text><text class="tx tl" x="500" y="112">1</text><text class="tx tl" x="580" y="112">1</text>
+<path class="ln" d="M60,134H620"/>
+<text class="tx tb" x="100" y="160">Sum</text><text class="tx tl tr" x="340" y="160">1</text><text class="tx tl" x="420" y="160">0</text><text class="tx tl" x="500" y="160">0</text><text class="tx tl" x="580" y="160">0</text></g>
+<text class="tx ts tm" x="340" y="48">MSB</text>
+<rect class="bx r pls" x="230" y="10" width="150" height="38" rx="10" style="fill:none"/>
+<text class="tx tb tr" x="350" y="205">Carry in = 1 ، Carry out = 0 → مختلفان → OVERFLOW</text><text class="tx ts tm" x="350" y="228">(5 + 3 = 8 خارج مدى 4-bit signed: −8 … +7)</text>
+</svg><figcaption>0101 + 0011 = 1000 في 2's complement تعني −8!</figcaption></figure>
+<div class="co exam"><b class="t">🎓 للامتحان</b>في الـ <e>unsigned</e> يكون الـ Overflow = وجود <e>Carry out</e> من آخر خانة. أما في الـ <e>signed</e> فتُطبَّق القاعدة المذكورة أعلاه.</div>
+</section>
+
+<section class="lesson rv" id="l5" data-n="2.5" data-t="الأعداد العشرية IEEE 754">
+<div class="lh"><span class="ln">2.5</span><h2>الأعداد العشرية <e>Floating Point</e><small>IEEE 754 Standard</small></h2></div>
+<p>كما في التدوين العلمي (<e>1.101 × 2²</e>)، يخزّن الحاسب العدد في 3 أجزاء. في الـ <e>Single Precision (32-bit)</e>:</p>
+<figure class="fig"><svg viewBox="0 0 700 170" role="img" aria-label="IEEE 754 single precision fields">
+<rect class="bx k" x="30" y="40" width="60" height="50" rx="8"/><text class="tx tb" x="60" y="65">S</text>
+<rect class="bx o" x="90" y="40" width="190" height="50" rx="8"/><text class="tx tb" x="185" y="65">Exponent (8 bits)</text>
+<rect class="bx c" x="280" y="40" width="390" height="50" rx="8"/><text class="tx tb" x="475" y="65">Fraction / Mantissa (23 bits)</text>
+<text class="tx ts tk" x="60" y="108">1 bit : Sign</text><text class="tx ts to" x="185" y="108">Bias = 127</text><text class="tx ts tc" x="475" y="108">القيمة بعد الـ "1." المخفية</text>
+<text class="tx ts tm" x="60" y="28">31</text><text class="tx ts tm" x="185" y="28">30 … 23</text><text class="tx ts tm" x="475" y="28">22 … 0</text>
+<text class="tx tb mono" x="350" y="145">Value = (−1)<tspan dy="-6" font-size="10">S</tspan><tspan dy="6"> × 1.Fraction × 2</tspan><tspan dy="-6" font-size="10">(Exp − 127)</tspan></text>
+</svg><figcaption>يُحوَّل العدد دائمًا إلى صيغة 1.xxx × 2^n (Normalized)</figcaption></figure>
+<h3>مثال: تخزين 6.5</h3>
+<ol><li>6.5 = 110.1₂ ← Normalize: <e>1.101 × 2²</e>.</li><li><e>Sign</e> = 0 (موجب).</li><li><e>Exponent</e> = 2 + 127 = 129 = <code>10000001</code>.</li><li><e>Fraction</e> = 101 متبوعة بأصفار.</li></ol>
+<div class="eq">0 | 10000001 | 10100000000000000000000 &nbsp;=&nbsp; <b>0x40D00000</b></div>
+<div class="widget" data-w="float"><h4>🧪 جرّب بنفسك: Float32 Converter</h4><label>اكتب عددًا <input type="number" name="val" value="6.5" step="any"></label><div class="out"></div><p style="margin:8px 0 0;font-size:.85rem;color:var(--muted)">جرّب 0.1 وانظر أنه لا يُخزَّن بدقة تامة! وجرّب −6.5 ولاحظ أن الـ Sign وحده هو الذي تغيّر.</p></div>
+<div class="tw"><table><tr><th>Exponent</th><th>Fraction</th><th>المعنى</th></tr><tr><td class="m">00000000</td><td class="m">0</td><td>±0</td></tr><tr><td class="m">00000000</td><td class="m">≠ 0</td><td><e>Denormalized</e> (أعداد صغيرة جدًا)</td></tr><tr><td class="m">11111111</td><td class="m">0</td><td>±∞ <e>Infinity</e></td></tr><tr><td class="m">11111111</td><td class="m">≠ 0</td><td><e>NaN</e> (Not a Number)</td></tr></table></div>
+<div class="co note"><b class="t">📌 Double Precision</b>64 bit: ‏1 sign + 11 exponent (bias 1023) + 52 fraction.</div>
+</section>
+
+<section class="lesson rv" id="l6" data-n="2.6" data-t="تمثيل الحروف ASCII و Unicode">
+<div class="lh"><span class="ln">2.6</span><h2>تمثيل الحروف<small>ASCII & Unicode</small></h2></div>
+<p>الحروف أيضًا أرقام! لكل حرف رمز (كود) يُخزَّن بصيغة binary. يستخدم <e>ASCII</e> ما مقداره 7 bits (128 رمزًا)، ويغطي <e>Unicode</e> جميع لغات العالم (بما فيها العربية والـ Emoji)، ويمثّله <e>UTF-8</e> بـ 1 إلى 4 bytes.</p>
+<figure class="fig"><svg viewBox="0 0 700 120" role="img" aria-label="character A to binary">
+<rect class="bx c pls" x="40" y="35" width="90" height="50" rx="12"/><text class="tx tl mono" x="85" y="60">'A'</text>
+<path class="ln o flow" d="M130,60H200" marker-end="url(#aO)"/><text class="tx ts tm" x="165" y="42">ASCII</text>
+<rect class="bx o" x="205" y="35" width="90" height="50" rx="12"/><text class="tx tl mono to" x="250" y="60">65</text>
+<path class="ln o flow" d="M295,60H365" marker-end="url(#aO)"/>
+<rect class="bx g pls2" x="370" y="35" width="170" height="50" rx="12"/><text class="tx tl mono tg" x="455" y="60">01000001</text>
+<path class="ln o flow" d="M540,60H600" marker-end="url(#aO)"/>
+<rect class="bx p" x="605" y="35" width="70" height="50" rx="12"/><text class="tx tl mono tp" x="640" y="60">0x41</text>
+</svg><figcaption>الحرف A ← الرمز 65 ← bits ← Hex</figcaption></figure>
+<div class="tw"><table><tr><th>الحرف</th><th>Decimal</th><th>Hex</th></tr><tr><td class="m">'0'</td><td class="m">48</td><td class="m">0x30</td></tr><tr><td class="m">'A'</td><td class="m">65</td><td class="m">0x41</td></tr><tr><td class="m">'a'</td><td class="m">97</td><td class="m">0x61</td></tr></table></div>
+<div class="co tip"><b class="t">✔ ملاحظة ذكية</b>الفرق بين الحرف الكبير والصغير = 32 تمامًا (<e>bit 5</e>)، ولذلك يسهل التحويل بينهما جدًا في الهاردوير.</div>
+</section>
+
+<section class="lesson summary" id="sum" data-n="★" data-t="ملخص الوحدة"><div class="lh"><span class="ln">★</span><h2>ملخص الوحدة<small>Key Takeaways</small></h2></div><ul><li>كل قيمة في الحاسب ليست إلا <e>bits</e>، والتفسير هو الذي يحدّد معناها.</li><li><e>2's complement</e>: اعكس الـ bits ثم أضف 1، والمدى من −2<sup>n−1</sup> إلى 2<sup>n−1</sup>−1.</li><li>يحدث <e>Overflow</e> عندما تخرج النتيجة عن المدى المسموح به.</li><li><e>IEEE 754 single</e>: بت إشارة واحد + 8 bits للأس (bias = 127) + 23 bit للكسر.</li></ul></section>
+<div class="pn"><a class="pv" href="unit-1.html" style="--c:#3b82f6"><small>→ الوحدة السابقة</small><b>مقدمة في معمارية الحاسب</b></a><a class="nx" href="unit-3.html" style="--c:#f59e0b"><small>الوحدة التالية ←</small><b>المنطق الرقمي والدوائر</b></a></div>
+</main></div>
+<footer class="foot">
+<div class="wrap">
+ <div class="fgrid">
+  <div class="fcol fabout">
+   <a class="brand" href="../index.html"><img src="../assets/img/logo.jpg" alt="NextGen Academy"><span>NextGen Academy<small>Computer Architecture</small></span></a>
+   <p>منصّة تعليمية تشرح مواد كلية الحاسبات والمعلومات بأسلوب مبسّط، يجمع بين الشرح العربي الواضح والمصطلحات الإنجليزية والرسومات التوضيحية والتجارب التفاعلية.</p>
+   <div class="fsoc">
+    <a href="https://www.facebook.com/share/18wtjdppNc/" target="_blank" rel="noopener" aria-label="الصفحة الشخصية على Facebook" title="الصفحة الشخصية" style="--c:#1877f2"><svg class="fill" viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.8v8h3.2z"/></svg></a>
+    <a href="https://www.facebook.com/share/1FqRGGKguw/" target="_blank" rel="noopener" aria-label="صفحة الأكاديمية على Facebook" title="صفحة الأكاديمية" style="--c:#4c8dff"><svg viewBox="0 0 24 24"><path d="M22 9 12 4 2 9l10 5 10-5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></svg></a>
+    <a href="https://t.me/Muh_Syd" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram" style="--c:#29a9eb"><svg class="fill" viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.5c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.6 13.3 2 11.9c-1-.3-1-1 .2-1.5L20.2 3.4c.8-.3 1.6.2 1.7.9z"/></svg></a>
+    <a href="https://wa.me/201104534626" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="--c:#25d366"><svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z"/><path d="M8.7 7.6c-.4.7-.4 1.7.3 3 1 1.8 2.4 3.1 4.2 3.9 1 .4 1.7.2 2.1-.2l.5-.8-1.9-1.1-.8.7c-.8-.3-1.9-1.4-2.3-2.3l.6-.6-.9-2z"/></svg></a>
+   </div>
+  </div>
+  <div class="fcol">
+   <h4>روابط سريعة</h4>
+   <ul class="flinks">
+    <li><a href="../index.html#top">الرئيسية</a></li><li><a href="../index.html#about">عن المادة</a></li><li><a href="../index.html#units">فهرس الوحدات</a></li><li><a href="../index.html#instructor">المهندس</a></li><li><a href="../index.html#contact">تواصل معنا</a></li>
+   </ul>
+  </div>
+  <div class="fcol funits">
+   <h4>وحدات المادة</h4>
+   <ul class="flinks"><li><a href="unit-1.html"><b>01</b>مقدمة في معمارية الحاسب</a></li><li><a href="unit-2.html"><b>02</b>أنظمة العد وتمثيل البيانات</a></li><li><a href="unit-3.html"><b>03</b>المنطق الرقمي والدوائر</a></li><li><a href="unit-4.html"><b>04</b>مجموعة الأوامر ISA</a></li><li><a href="unit-5.html"><b>05</b>وحدة المعالجة المركزية CPU</a></li><li><a href="unit-6.html"><b>06</b>الـ Pipelining والتوازي</a></li><li><a href="unit-7.html"><b>07</b>الذاكرة والـ Cache</a></li><li><a href="unit-8.html"><b>08</b>نظم الإدخال والإخراج والـ Buses</a></li></ul>
+  </div>
+  <div class="fcol">
+   <h4>تواصل معنا</h4>
+   <ul class="fcontact">
+    <li><span>Telegram</span><a href="https://t.me/Muh_Syd" target="_blank" rel="noopener">@Muh_Syd</a></li>
+    <li><span>WhatsApp</span><a href="https://wa.me/201104534626" target="_blank" rel="noopener">01104534626</a></li>
+    <li><span>الصفحة الشخصية</span><a href="https://www.facebook.com/share/18wtjdppNc/" target="_blank" rel="noopener">Facebook</a></li>
+    <li><span>صفحة الأكاديمية</span><a href="https://www.facebook.com/share/1FqRGGKguw/" target="_blank" rel="noopener">Facebook</a></li>
+   </ul>
+  </div>
+ </div>
+ <div class="fbar">
+  <p>إعداد وشرح: <b>Eng: Muhammad Sayed</b> — Software Engineer</p>
+  <button class="totop" id="toTop" type="button" aria-label="العودة إلى الأعلى"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>إلى الأعلى</button>
+ </div>
+</div>
+</footer>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/widgets.js"></script>
+</body></html>

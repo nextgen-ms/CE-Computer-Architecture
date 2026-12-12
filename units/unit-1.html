@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الوحدة 1: مقدمة في معمارية الحاسب | Computer Architecture</title>
+<meta name="description" content="نبدأ من الأساس: ما المقصود بمعمارية الحاسب؟ وكيف يتكوّن الحاسب من مكونات رئيسية؟ وكيف نقيس أداءه؟">
+<link rel="icon" href="../assets/img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('ngx-theme')||'dark')}catch(e){}</script>
+</head>
+<body style="--c:#3b82f6">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="aM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker>
+<marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--blue)"/></marker>
+<marker id="aO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--orange)"/></marker>
+<marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--green)"/></marker>
+<marker id="aP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--purple)"/></marker>
+</defs></svg>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/img/logo.jpg" alt="NextGen Academy"><span>NextGen Academy<small>Computer Architecture</small></span></a>
+  <nav class="nav" id="nav"><a href="../index.html">الرئيسية</a><a href="../index.html#units">كل الوحدات</a><a href="../index.html#contact">تواصل</a></nav>
+  <div class="tools"><button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع"><svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  <div class="pbar" id="pbar"></div>
+</div></header>
+<section class="uhero"><div class="wrap">
+  <div>
+    <div class="crumb"><a href="../index.html">الرئيسية</a> ‹ <a href="../index.html#units">الوحدات</a> ‹ الوحدة 1</div>
+    <div class="en2">UNIT 1 • Introduction to Computer Architecture</div>
+    <h1>مقدمة في معمارية الحاسب</h1>
+    <p>نبدأ من الأساس: ما المقصود بمعمارية الحاسب؟ وكيف يتكوّن الحاسب من مكونات رئيسية؟ وكيف نقيس أداءه؟</p>
+  </div>
+  <div class="big">01</div>
+</div></section>
+<div class="wrap layout">
+<aside class="toc"><h4>📚 دروس الوحدة</h4><div class="l" id="tocList"></div></aside>
+<main class="main">
+<div class="goals rv"><h2>🎯 أهداف الوحدة</h2><p style="color:var(--muted);margin-bottom:8px">في نهاية هذه الوحدة ستكون قادرًا على:</p><ul><li>التفريق بين <e>Computer Architecture</e> و <e>Computer Organization</e>.</li><li>فهم نموذج <e>Von Neumann</e> ومقارنته بنموذج <e>Harvard</e>، ومعرفة المكونات الأساسية للحاسب.</li><li>استيعاب مستويات التجريد <e>Levels of Abstraction</e> من التطبيق حتى الـ <e>Transistor</e>.</li><li>حساب أداء المعالج بمعادلة <e>CPU Time</e> وتطبيق قانون <e>Amdahl</e>.</li><li>معرفة تطوّر أجيال الحاسبات وقانون <e>Moore</e>.</li></ul></div>
+<section class="lesson rv" id="l1" data-n="1.1" data-t="ما هي Computer Architecture؟">
+<div class="lh"><span class="ln">1.1</span><h2>ما هي <e>Computer Architecture</e>؟<small>Architecture vs Organization</small></h2></div>
+<p>تخيّل أنك تبني بيتًا: <k>التصميم المعماري</k> هو الذي يحدد عدد الغرف وأماكن الأبواب وكيفية استخدام البيت، أما <k>التنفيذ</k> فهو نوع الطوب والسباكة والكهرباء. وفي الحاسب الفكرة نفسها:</p>
+<div class="two">
+<div class="mini o"><h4>Computer Architecture</h4>الأمور التي <mark>يراها المبرمج</mark>: مجموعة الأوامر (<e>ISA</e>)، عدد الـ <e>Registers</e>، أنواع البيانات، طرق الـ <e>Addressing</e>.</div>
+<div class="mini g"><h4>Computer Organization</h4>كيف <mark>ينفّذ</mark> الهاردوير هذه الأمور: الـ <e>Control signals</e>، حجم الـ <e>Cache</e>، الـ <e>Pipeline</e>، نوع الـ <e>Memory</e>.</div>
+</div>
+<figure class="fig"><svg viewBox="0 0 700 270" role="img" aria-label="layers between software and hardware">
+<rect class="bx" x="170" y="12" width="300" height="48" rx="10"/><text class="tx tb" x="320" y="36">Software (Applications / OS)</text>
+<path class="ln o flow" d="M320,60V74" marker-end="url(#aO)"/>
+<rect class="bx o pls" x="170" y="76" width="300" height="48" rx="10"/><text class="tx tb to" x="320" y="100">ISA  =  Architecture</text>
+<path class="ln o flow" d="M320,124V138" marker-end="url(#aO)"/>
+<rect class="bx g" x="170" y="140" width="300" height="48" rx="10"/><text class="tx tb tg" x="320" y="164">Microarchitecture  =  Organization</text>
+<path class="ln o flow" d="M320,188V202" marker-end="url(#aO)"/>
+<rect class="bx p" x="170" y="204" width="300" height="48" rx="10"/><text class="tx tb tp" x="320" y="228">Logic Gates &amp; Transistors</text>
+<path class="ln o" d="M490,78V122M484,78H490M484,122H490"/><text class="tx ts" x="590" y="100">المبرمج والـ Compiler</text>
+<path class="ln g" d="M490,142V250M484,142H490M484,250H490"/><text class="tx ts" x="590" y="196">مصمم المعالج</text>
+</svg><figcaption>الـ ISA هي الحد الفاصل بين البرمجيات والهاردوير</figcaption></figure>
+<div class="co note"><b class="t">💡 مثال</b>معالجان مختلفان (<e>Intel</e> و <e>AMD</e>) يشغّلان برنامج <e>x86</e> نفسه: الـ <e>Architecture</e> نفسها لكن <e>Organization</e> مختلفة تمامًا من الداخل.</div>
+</section>
+
+<section class="lesson rv" id="l2" data-n="1.2" data-t="نموذج Von Neumann و Harvard">
+<div class="lh"><span class="ln">1.2</span><h2>نموذج <e>Von Neumann</e> و <e>Harvard</e><small>Stored-Program Concept</small></h2></div>
+<p>فكرة <e>Von Neumann</e> الأساسية: <mark>البرنامج نفسه يُخزَّن في الـ Memory</mark> بجانب البيانات. يجلب الـ <e>CPU</e> الـ instruction من الـ <e>Memory</e> وينفّذها. المكونات الأساسية:</p>
+<ul><li><k>CPU</k>: فيها <e>Control Unit</e> (تدير) و <e>ALU</e> (تحسب) و <e>Registers</e> (ذاكرة سريعة جدًا).</li><li><k>Main Memory</k>: تحمل الـ instructions والـ data.</li><li><k>I/O</k>: التواصل مع العالم الخارجي.</li><li><k>Bus</k>: مسارات نقل البيانات: <e>Address Bus</e> و <e>Data Bus</e> و <e>Control Bus</e>.</li></ul>
+<figure class="fig"><svg viewBox="0 0 720 300" role="img" aria-label="Von Neumann architecture">
+<rect class="bx" x="20" y="30" width="320" height="240" rx="18" style="fill:none;stroke-dasharray:6 5"/><text class="tx tl tc" x="180" y="52">CPU</text>
+<rect class="bx o" x="40" y="70" width="130" height="62" rx="12"/><text class="tx tb" x="105" y="101">Control Unit</text>
+<rect class="bx g" x="190" y="70" width="130" height="62" rx="12"/><text class="tx tb" x="255" y="101">ALU</text>
+<rect class="bx p" x="40" y="156" width="280" height="62" rx="12"/><text class="tx tb" x="180" y="187">Registers (PC, IR, ACC ...)</text>
+<rect class="bx c" x="500" y="40" width="200" height="130" rx="16"/><text class="tx tb tc" x="600" y="64">Main Memory</text><text class="tx ts" x="600" y="100">Instructions</text><text class="tx ts" x="600" y="124">+</text><text class="tx ts" x="600" y="148">Data</text>
+<rect class="bx k" x="500" y="210" width="200" height="60" rx="16"/><text class="tx tb" x="600" y="240">I/O Devices</text>
+<path class="ln o flow" d="M340,80H500" marker-end="url(#aO)"/><text class="tx ts to" x="420" y="66">Address Bus</text>
+<path class="ln b flow" d="M340,115H500" marker-start="url(#aB)" marker-end="url(#aB)"/><text class="tx ts" x="420" y="101" style="fill:var(--blue)">Data Bus</text>
+<path class="ln g flow" d="M340,148H500" marker-end="url(#aG)"/><text class="tx ts tg" x="420" y="164">Control Bus</text>
+<path class="ln dash" d="M420,175V240H500" marker-end="url(#aM)"/>
+<circle r="5" class="dot"><animateMotion dur="2s" repeatCount="indefinite" path="M340,80H500"/></circle>
+<circle r="5" class="dot c"><animateMotion dur="2.3s" repeatCount="indefinite" path="M340,115H500"/></circle>
+<circle r="5" class="dot g"><animateMotion dur="2.6s" repeatCount="indefinite" path="M340,148H500"/></circle>
+</svg><figcaption>تنقل الـ Buses العنوان والبيانات وإشارات التحكم بين الـ CPU والـ Memory</figcaption></figure>
+<div class="co warn"><b class="t">⚠ Von Neumann Bottleneck</b>تمرّ الـ instructions والـ data عبر <mark>الـ Bus نفسه</mark>، فلا يمكن نقلهما معًا في الوقت نفسه. وهذا يبطّئ المعالج، ويأتي الحل في معمارية <e>Harvard</e> والـ <e>Cache</e>.</div>
+<h3>معمارية Harvard</h3>
+<p>تفصل <k>ذاكرة الـ instructions</k> عن <k>ذاكرة الـ data</k> بـ buses منفصلة، فيقرأ الـ CPU instruction ويقرأ data في الـ cycle نفسها.</p>
+<figure class="fig"><svg viewBox="0 0 700 170" role="img" aria-label="Harvard architecture">
+<rect class="bx c" x="20" y="20" width="170" height="56" rx="12"/><text class="tx tb" x="105" y="48">Instruction Memory</text>
+<rect class="bx g" x="20" y="100" width="170" height="56" rx="12"/><text class="tx tb" x="105" y="128">Data Memory</text>
+<rect class="bx o pls" x="400" y="40" width="150" height="90" rx="16"/><text class="tx tl to" x="475" y="85">CPU</text>
+<path class="ln c flow" d="M190,48H400" marker-end="url(#aB)"/><path class="ln g flow" d="M190,128H300V100H400" marker-start="url(#aG)" marker-end="url(#aG)"/>
+<text class="tx ts tc" x="300" y="34">Instruction bus</text><text class="tx ts tg" x="260" y="148">Data bus</text>
+<circle r="5" class="dot c"><animateMotion dur="2s" repeatCount="indefinite" path="M190,48H400"/></circle>
+<circle r="5" class="dot g"><animateMotion dur="2.4s" repeatCount="indefinite" path="M190,128H300V100H400"/></circle>
+</svg><figcaption>Harvard: مساران منفصلان = وصول متوازٍ</figcaption></figure>
+<div class="tw"><table><tr><th></th><th>Von Neumann</th><th>Harvard</th></tr><tr><td class="l">الذاكرة</td><td>واحدة للاثنين</td><td>منفصلة</td></tr><tr><td class="l">الـ Buses</td><td>مشتركة</td><td>منفصلة</td></tr><tr><td class="l">التكلفة</td><td>أرخص وأبسط</td><td>أعقد وأغلى</td></tr><tr><td class="l">الاستخدام</td><td>الحواسيب العامة</td><td>الـ DSP والـ Microcontrollers والـ L1 Cache</td></tr></table></div>
+<div class="co tip"><b class="t">✔ في الواقع</b>المعالجات الحديثة من نوع <mark>Modified Harvard</mark>: ذاكرة رئيسية واحدة (Von Neumann) لكن <e>L1 I-Cache</e> و <e>L1 D-Cache</e> منفصلتان.</div>
+</section>
+
+<section class="lesson rv" id="l3" data-n="1.3" data-t="مستويات التجريد Levels of Abstraction">
+<div class="lh"><span class="ln">1.3</span><h2>مستويات التجريد<small>Levels of Abstraction</small></h2></div>
+<p>لا يلزم المبرمج أن يعرف كل تفاصيل الترانزستورات. لذلك نقسّم الحاسب إلى طبقات، وكل طبقة تُخفي تعقيد ما تحتها وتقدّم واجهة بسيطة لما فوقها.</p>
+<figure class="fig"><svg viewBox="0 0 700 330" role="img" aria-label="levels of abstraction">
+<g class="pls"><rect class="bx" x="40" y="10" width="300" height="40" rx="10"/><text class="tx tb" x="190" y="30">High-level Language</text></g><text class="tx ts mono tm" x="520" y="30">a = b + c;</text>
+<g class="pls2"><rect class="bx c" x="40" y="60" width="300" height="40" rx="10"/><text class="tx tb" x="190" y="80">Assembly Language</text></g><text class="tx ts mono tc" x="520" y="80">add $t0, $s1, $s2</text>
+<g class="pls"><rect class="bx o" x="40" y="110" width="300" height="40" rx="10"/><text class="tx tb" x="190" y="130">Machine Code (ISA)</text></g><text class="tx ts mono to" x="520" y="130">0x02324020</text>
+<g class="pls2"><rect class="bx g" x="40" y="160" width="300" height="40" rx="10"/><text class="tx tb" x="190" y="180">Microarchitecture</text></g><text class="tx ts tm" x="520" y="180">Datapath + Control</text>
+<g class="pls"><rect class="bx p" x="40" y="210" width="300" height="40" rx="10"/><text class="tx tb" x="190" y="230">Logic Gates</text></g><text class="tx ts tm" x="520" y="230">AND / OR / Flip-Flops</text>
+<g class="pls2"><rect class="bx k" x="40" y="260" width="300" height="40" rx="10"/><text class="tx tb" x="190" y="280">Transistors / Silicon</text></g><text class="tx ts tm" x="520" y="280">CMOS</text>
+<path class="ln b" d="M350,10V300" marker-end="url(#aB)"/>
+<text class="tx ts" x="620" y="318" style="fill:var(--muted)">أقرب إلى الهاردوير ↓</text>
+</svg><figcaption>تُحوَّل كل طبقة إلى ما تحتها بواسطة compiler أو assembler أو هاردوير</figcaption></figure>
+<ol><li>يحوّل الـ <e>Compiler</e> اللغة عالية المستوى إلى <e>Assembly</e>.</li><li>يحوّل الـ <e>Assembler</e> الـ Assembly إلى <e>Machine Code</e> (أصفار وآحاد).</li><li>ينفّذ الـ <e>CPU</e> الـ machine code باستخدام دوائر منطقية مبنية من ترانزستورات.</li></ol>
+</section>
+
+<section class="lesson rv" id="l4" data-n="1.4" data-t="قياس الأداء Performance وقانون Amdahl">
+<div class="lh"><span class="ln">1.4</span><h2>قياس الأداء وقانون <e>Amdahl</e><small>CPU Time, CPI, Speedup</small></h2></div>
+<p>أسرع حاسب هو الذي ينفّذ البرنامج في <mark>أقل زمن</mark>. المعادلة الأساسية:</p>
+<div class="eq">CPU Time = <b>IC</b> × <b>CPI</b> × <b>T</b> = (IC × CPI) / Clock Rate</div>
+<ul><li><e>IC</e> (Instruction Count): عدد الـ instructions، ويتأثر بالـ <e>ISA</e> والـ <e>Compiler</e>.</li><li><e>CPI</e> (Cycles Per Instruction): متوسط الـ cycles لكل instruction، ويتأثر بالـ <e>Organization</e>.</li><li><e>T</e> (Clock Period) = 1 / <e>Clock Rate</e>، ويتأثر بالتكنولوجيا.</li></ul>
+<div class="widget" data-w="perf"><h4>🧪 جرّب بنفسك: حاسبة CPU Time</h4>
+<label>IC (مليون) <input type="number" name="ic" value="1000" min="1"></label><label>CPI <input type="number" name="cpi" value="2" min="0.1" step="0.1"></label><label>Clock (GHz) <input type="number" name="ghz" value="2" min="0.1" step="0.1"></label><div class="out"></div></div>
+<div class="co exam"><b class="t">🎓 للامتحان</b>زيادة الـ Clock Rate وحدها لا تضمن أداءً أعلى؛ فإذا زاد الـ <e>CPI</e> بالنسبة نفسها تبقى النتيجة في المعادلة كما هي.</div>
+<h3>قانون Amdahl</h3>
+<p>إذا حسّنت جزءًا نسبته <e>P</e> من البرنامج بمعامل <e>S</e>، فإن الـ <e>Speedup</e> الكلي:</p>
+<div class="eq">Speedup = 1 / [ (1 − <b>P</b>) + <b>P</b> / <b>S</b> ]</div>
+<p>الجزء الذي لم يتحسّن يحدّ من المكسب: إذا كان 20% من البرنامج يجب أن يبقى تسلسليًا، فمهما زدت المعالجات لن يتجاوز التسريع <mark>5×</mark>.</p>
+<div class="widget" data-w="amdahl"><h4>🧪 جرّب بنفسك: Amdahl's Law</h4>
+<label>P (نسبة الجزء المحسَّن) <input type="range" name="p" min="0" max="100" value="60"><b data-v="p"></b></label><br><label>S (معامل التحسين) <input type="range" name="s" min="1" max="100" value="10"><b data-v="s"></b></label><div class="out"></div></div>
+</section>
+
+<section class="lesson rv" id="l5" data-n="1.5" data-t="تطور الحاسبات وقانون Moore">
+<div class="lh"><span class="ln">1.5</span><h2>تطور الحاسبات وقانون <e>Moore</e><small>Generations of Computers</small></h2></div>
+<figure class="fig"><svg viewBox="0 0 720 230" role="img" aria-label="generations timeline">
+<path class="ln b flow" d="M30,115H690" marker-end="url(#aB)"/>
+<g><circle cx="90" cy="115" r="12" class="bx o pls"/><text class="tx tb ts" x="90" y="70">Vacuum Tubes</text><text class="tx ts tm" x="90" y="152">1940s</text></g>
+<g><circle cx="225" cy="115" r="12" class="bx c pls2"/><text class="tx tb ts" x="225" y="165">Transistors</text><text class="tx ts tm" x="225" y="182">1950s</text></g>
+<g><circle cx="360" cy="115" r="12" class="bx g pls"/><text class="tx tb ts" x="360" y="70">Integrated Circuits</text><text class="tx ts tm" x="360" y="152">1960s</text></g>
+<g><circle cx="495" cy="115" r="12" class="bx p pls2"/><text class="tx tb ts" x="495" y="165">Microprocessors (VLSI)</text><text class="tx ts tm" x="495" y="182">1970s+</text></g>
+<g><circle cx="630" cy="115" r="12" class="bx k pls"/><text class="tx tb ts" x="630" y="70">Multicore &amp; AI chips</text><text class="tx ts tm" x="630" y="152">2000s+</text></g>
+</svg><figcaption>كل جيل أصغر وأسرع وأرخص من الجيل الذي قبله</figcaption></figure>
+<p><k>قانون Moore</k> (ملاحظة وليست قانونًا فيزيائيًا): يتضاعف عدد الترانزستورات في الشريحة تقريبًا <mark>كل سنتين</mark>. ولفترة طويلة كان هذا يعني معالجات أسرع تلقائيًا.</p>
+<p>لكن بعد عام 2005 تقريبًا منعت الحرارة واستهلاك الطاقة رفع الـ <e>Clock</e> أكثر، فاتجهت الصناعة إلى <k>Multicore</k> بدلًا من صنع core واحد أسرع، ولهذا أصبح الـ <e>Parallelism</e> أساسيًا (سنراه في وحدة الـ Pipelining).</p>
+<div class="co note"><b class="t">📌 معلومة</b>اتجاه الصناعة اليوم هو <e>Heterogeneous computing</e>: CPU + GPU + مسرّعات ذكاء اصطناعي في الجهاز نفسه.</div>
+</section>
+
+<section class="lesson summary" id="sum" data-n="★" data-t="ملخص الوحدة"><div class="lh"><span class="ln">★</span><h2>ملخص الوحدة<small>Key Takeaways</small></h2></div><ul><li><k>Architecture</k> هي ما يراه المبرمج (<e>ISA</e>)، أما <k>Organization</k> فهي كيفية تنفيذه في العتاد (<e>Hardware</e>).</li><li><e>Von Neumann</e>: البرنامج والبيانات في ذاكرة واحدة، و<e>Harvard</e>: ذاكرتان منفصلتان.</li><li><e>CPU Time = IC × CPI × T</e> (حجم البرنامج × متوسط الـ cycles لكل أمر × زمن الـ cycle).</li><li>قانون <e>Amdahl</e>: التحسين محدود بالجزء الذي لا يمكن تحسينه.</li></ul></section>
+<div class="pn"><a class="pv" href="../index.html"><small>→ رجوع</small><b>الصفحة الرئيسية</b></a><a class="nx" href="unit-2.html" style="--c:#06b6d4"><small>الوحدة التالية ←</small><b>أنظمة العد وتمثيل البيانات</b></a></div>
+</main></div>
+<footer class="foot">
+<div class="wrap">
+ <div class="fgrid">
+  <div class="fcol fabout">
+   <a class="brand" href="../index.html"><img src="../assets/img/logo.jpg" alt="NextGen Academy"><span>NextGen Academy<small>Computer Architecture</small></span></a>
+   <p>منصّة تعليمية تشرح مواد كلية الحاسبات والمعلومات بأسلوب مبسّط، يجمع بين الشرح العربي الواضح والمصطلحات الإنجليزية والرسومات التوضيحية والتجارب التفاعلية.</p>
+   <div class="fsoc">
+    <a href="https://www.facebook.com/share/18wtjdppNc/" target="_blank" rel="noopener" aria-label="الصفحة الشخصية على Facebook" title="الصفحة الشخصية" style="--c:#1877f2"><svg class="fill" viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.8v8h3.2z"/></svg></a>
+    <a href="https://www.facebook.com/share/1FqRGGKguw/" target="_blank" rel="noopener" aria-label="صفحة الأكاديمية على Facebook" title="صفحة الأكاديمية" style="--c:#4c8dff"><svg viewBox="0 0 24 24"><path d="M22 9 12 4 2 9l10 5 10-5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></svg></a>
+    <a href="https://t.me/Muh_Syd" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram" style="--c:#29a9eb"><svg class="fill" viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.5c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.6 13.3 2 11.9c-1-.3-1-1 .2-1.5L20.2 3.4c.8-.3 1.6.2 1.7.9z"/></svg></a>
+    <a href="https://wa.me/201104534626" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="--c:#25d366"><svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z"/><path d="M8.7 7.6c-.4.7-.4 1.7.3 3 1 1.8 2.4 3.1 4.2 3.9 1 .4 1.7.2 2.1-.2l.5-.8-1.9-1.1-.8.7c-.8-.3-1.9-1.4-2.3-2.3l.6-.6-.9-2z"/></svg></a>
+   </div>
+  </div>
+  <div class="fcol">
+   <h4>روابط سريعة</h4>
+   <ul class="flinks">
+    <li><a href="../index.html#top">الرئيسية</a></li><li><a href="../index.html#about">عن المادة</a></li><li><a href="../index.html#units">فهرس الوحدات</a></li><li><a href="../index.html#instructor">المهندس</a></li><li><a href="../index.html#contact">تواصل معنا</a></li>
+   </ul>
+  </div>
+  <div class="fcol funits">
+   <h4>وحدات المادة</h4>
+   <ul class="flinks"><li><a href="unit-1.html"><b>01</b>مقدمة في معمارية الحاسب</a></li><li><a href="unit-2.html"><b>02</b>أنظمة العد وتمثيل البيانات</a></li><li><a href="unit-3.html"><b>03</b>المنطق الرقمي والدوائر</a></li><li><a href="unit-4.html"><b>04</b>مجموعة الأوامر ISA</a></li><li><a href="unit-5.html"><b>05</b>وحدة المعالجة المركزية CPU</a></li><li><a href="unit-6.html"><b>06</b>الـ Pipelining والتوازي</a></li><li><a href="unit-7.html"><b>07</b>الذاكرة والـ Cache</a></li><li><a href="unit-8.html"><b>08</b>نظم الإدخال والإخراج والـ Buses</a></li></ul>
+  </div>
+  <div class="fcol">
+   <h4>تواصل معنا</h4>
+   <ul class="fcontact">
+    <li><span>Telegram</span><a href="https://t.me/Muh_Syd" target="_blank" rel="noopener">@Muh_Syd</a></li>
+    <li><span>WhatsApp</span><a href="https://wa.me/201104534626" target="_blank" rel="noopener">01104534626</a></li>
+    <li><span>الصفحة الشخصية</span><a href="https://www.facebook.com/share/18wtjdppNc/" target="_blank" rel="noopener">Facebook</a></li>
+    <li><span>صفحة الأكاديمية</span><a href="https://www.facebook.com/share/1FqRGGKguw/" target="_blank" rel="noopener">Facebook</a></li>
+   </ul>
+  </div>
+ </div>
+ <div class="fbar">
+  <p>إعداد وشرح: <b>Eng: Muhammad Sayed</b> — Software Engineer</p>
+  <button class="totop" id="toTop" type="button" aria-label="العودة إلى الأعلى"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>إلى الأعلى</button>
+ </div>
+</div>
+</footer>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/widgets.js"></script>
+</body></html>
